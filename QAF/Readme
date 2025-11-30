@@ -1,0 +1,208 @@
+# 🇬🇧 English Version  
+# FAQ Chatbot – Full Stack Project  
+
+A simple FAQ chatbot built using **FastAPI (Python)** and a lightweight **HTML/CSS/JavaScript** frontend.
+
+## 📁 Project Structure  
+project/
+│── venv/ # Virtual environment
+│── .gitignore
+│
+├── backend/
+│ ├── main.py # FastAPI backend
+│ ├── qaf.json # Knowledge base (FAQ)
+│
+└── frontend/
+├── index.html # User interface
+├── script.js # API logic
+├── style.css # Stylesheet
+└── logo.png # App logo
+
+shell
+Copier le code
+
+## 🚀 Features  
+### ✓ Lightweight FAQ chatbot  
+### ✓ Clean separation Frontend / Backend  
+### ✓ REST API using FastAPI  
+### ✓ JSON-based knowledge base (qaf.json)  
+### ✓ AJAX communication using fetch()
+
+## 💻 Installation & Setup  
+
+### 1️⃣ Create and activate virtual environment  
+python -m venv venv
+
+
+#### On Windows:  
+venv\Scripts\activate
+
+
+### 2️⃣ Install dependencies  
+pip install fastapi uvicorn nltk sentence-transformers torch
+
+
+## 🖥️ Run the Backend (FastAPI)  
+Navigate into the backend directory:  
+cd backend
+uvicorn main:app --reload
+
+
+Backend available at:  
+👉 http://127.0.0.1:8000
+
+## 🌐 Run the Frontend  
+
+Navigate into the frontend folder:  
+cd frontend
+
+
+### Option 1 — Open directly  
+Double-click **index.html**
+
+### Option 2 — Local web server (recommended)  
+python -m http.server 8080
+
+Frontend available at:  
+👉 http://127.0.0.1:8080
+
+## 🔗 Frontend ↔ Backend Communication  
+Example from `script.js`:
+```javascript
+fetch("http://127.0.0.1:8000/chat", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ message: userMessage })
+});
+
+you can modify the qaf.json file to add your own datasets.
+📚 qaf.json Format
+
+[
+  {
+    "question": "How do I install the project?",
+    "answer": "Create a virtual environment and install dependencies using pip."
+  },
+  {
+    "question": "How do I start the backend?",
+    "answer": "Run: uvicorn main:app --reload."
+  }
+]
+Each entry must include:
+"question"
+
+"answer"
+
+Restart the backend after modifying qaf.json.
+
+👨‍💻 Author
+Developed by Yasmine El Mkhantar
+
+
+
+🇫🇷 VERSION FRANÇAISE (FR)
+# FAQ Chatbot – Full Stack Project
+
+Un mini-chatbot en Python (FastAPI) avec une interface web en HTML/CSS/JavaScript.
+
+---
+
+## 📁 Structure du projet
+
+
+
+project/
+│── venv/ # Environnement virtuel
+│── .gitignore
+│
+├── backend/
+│ ├── main.py # Backend FastAPI
+│ ├── qaf.json # Base de connaissances (FAQ)
+│
+└── frontend/
+├── index.html # Interface utilisateur
+├── script.js # Appels API
+├── style.css # Styles
+└── logo.png
+
+
+---
+
+## 🚀 Fonctionnalités
+
+- Chatbot simple basé sur des paires Question/Réponse dans `qaf.json`
+- API REST avec FastAPI (`/chat` en POST)
+- Interface web légère en HTML/CSS/JS
+- Architecture propre : frontend séparé du backend
+
+---
+
+## 💻 Installation & Exécution
+
+### 1️⃣ Créer et activer l’environnement virtuel
+
+```bash
+python -m venv venv
+
+
+Sous Windows :
+
+venv\Scripts\activate
+
+2️⃣ Installer les dépendances
+pip install fastapi uvicorn
+
+🖥️ Lancer le backend (FastAPI)
+cd backend
+uvicorn main:app --reload
+
+
+Serveur disponible sur :
+
+👉 http://127.0.0.1:8000
+
+🌐 Lancer le frontend
+cd frontend
+
+
+Méthode simple : double-cliquer sur index.html
+
+Méthode recommandée (serveur local) :
+
+python -m http.server 8080
+
+
+Frontend accessible sur :
+
+👉 http://127.0.0.1:8080
+
+🔗 Communication Frontend ↔ Backend
+
+Extrait de script.js :
+
+fetch("http://127.0.0.1:8000/chat", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ message: userMessage })
+});
+
+vous pouvez modifier qad.json pour ajouter vos propres datasets.
+📄 Format de qaf.json
+[
+    {
+        "question": "Comment installer le projet ?",
+        "answer": "Créez et activez un environnement virtuel puis installez les dépendances : pip install fastapi uvicorn."
+    },
+    {
+        "question": "Comment lancer le backend ?",
+        "answer": "Dans le dossier backend : uvicorn main:app --reload."
+    }
+]
+
+chaque entree doit contenir : "question" et "answer"
+
+il faut redemarer le backend apres chaque modification de qaf.json.
+
+👨‍💻 Auteur
+
+Projet développé par Yasmine El Mkhantar
